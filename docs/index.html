@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bounded realtime cellular network telemetry API, written in strict TypeScript.">
+  <title>ECO Telecom Realtime API</title>
+  <style>
+    :root{color-scheme:light dark;font:16px/1.6 system-ui,sans-serif}body{max-width:760px;margin:4rem auto;padding:0 1.25rem}h1{line-height:1.15}code{padding:.15rem .35rem;border-radius:.25rem;background:#8882}a{color:#1687d9}
+  </style>
+</head>
+<body>
+  <main>
+    <p>ECO-SYS · Telecommunications</p>
+    <h1>Realtime Network Telemetry API</h1>
+    <p>Validated network measurements with bounded in-memory retention, capped request sizes, and cursor-based pagination.</p>
+    <h2>Quick reference</h2>
+    <ul>
+      <li><code>GET /health</code> — service status</li>
+      <li><code>POST /observations</code> — submit a network metric</li>
+      <li><code>GET /observations?limit=50&amp;cursor=…</code> — fetch up to 100 observations</li>
+    </ul>
+    <p>Retention is limited to 1,000 observations. Expired cursors return HTTP 410.</p>
+    <p><a href="architecture.md">Architecture and limits</a> · <a href="https://github.com/simoouahbiGHALINOA/eco-telecom-realtime-api">Source repository</a></p>
+  </main>
+</body>
+</html>

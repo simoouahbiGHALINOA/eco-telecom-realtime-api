@@ -1,48 +1,39 @@
-# eco-telecom-realtime-api
+# ECO Telecom Realtime API
 
-A typed realtime HTTP API with in-memory persistence, request validation, and health reporting.
+A strict TypeScript HTTP service for bounded cellular network telemetry observations. The API validates metric-specific ranges, retains only the newest 1,000 observations in memory, and paginates with opaque, expiring cursors.
 
-## Domain
-
-This repository implements a concrete telecommunications operations design around circuits and service-event records.
-
-## Architecture
-
-- Domain-specific entity validation
-- Atomic JSON persistence with startup recovery
-- Immutable audit history
-- REST-style HTTP endpoints
-- Dependency-free runtime
-- Focused unit/integration tests
-- GitHub Actions CI
-
-## API
-
-Start with:
+## Run locally
 
 ```powershell
 npm ci
+npm run build
 npm start
 ```
 
-- `GET /health`
-- `GET /circuits`
-- `POST /circuits`
+The service listens on `127.0.0.1:4173` by default. Set `PORT` to change the port.
+
+## Endpoints
+
+- `GET /health` — service status and published bounds.
+- `POST /observations` — append one observation; JSON request bodies are limited to 16 KiB.
+- `GET /observations?limit=50&cursor=...` — read an oldest-first page. `limit` is an integer from 1 to 100. Follow the returned `nextCursor`; a cursor older than the retained window returns `410 Gone`.
 
 Example:
 
 ```powershell
-curl.exe -H "Content-Type: application/json" -d "{\"id\":\"demo-1\",\"status\":\"active\"}" http://127.0.0.1:4173/circuits
+curl.exe -H "Content-Type: application/json" -d "{\"network\":\"5G-west\",\"cellId\":\"cell-17\",\"observedAt\":\"2026-12-08T12:00:00Z\",\"metric\":\"latency_ms\",\"value\":18.5}" http://127.0.0.1:4173/observations
+curl.exe "http://127.0.0.1:4173/observations?limit=25"
 ```
 
-## Tests
+Supported metrics and inclusive bounds: `latency_ms` (0–600,000), `download_mbps` and `upload_mbps` (0–100,000), and `packet_loss_pct` (0–100). Observations are intentionally ephemeral: restart clears the in-memory ring buffer.
+
+## Quality checks
 
 ```powershell
-npm ci
-npm test
+npm run lint
 npm run check
+npm test
+npm run build
 ```
 
-## Scope
-
-This is a complete standalone starter with real validation and persistence. It is not a hosted SaaS deployment, and external identity, scaling, and operator integrations are intentionally not included.
+See [architecture](docs/architecture.md) and the [project site](https://simoouahbighalinoa.github.io/eco-telecom-realtime-api/).
