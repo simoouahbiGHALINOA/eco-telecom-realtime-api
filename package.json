@@ -1,5 +1,5 @@
 {
-  "name": "eco-telecom-realtime-api",
+  "name": "@eco/telecom-realtime-api",
   "version": "1.0.0",
   "private": true,
   "type": "module",
